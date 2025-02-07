@@ -1,0 +1,10 @@
+#
+# Generated - do not edit!
+#
+# NOCDDL
+#
+CND_BASEDIR=`pwd`
+# default configuration
+CND_ARTIFACT_DIR_default=dist/default/production
+CND_ARTIFACT_NAME_default=All_Operations_dsPIC30F6014.X.production.hex
+CND_ARTIFACT_PATH_default=dist/default/production/All_Operations_dsPIC30F6014.X.production.hex
