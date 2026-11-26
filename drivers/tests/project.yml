@@ -1,0 +1,42 @@
+# Ceedling project — dsPIC30F6014 driver library, canonical runner.
+:project:
+  :use_exceptions: false
+  :use_test_preprocessor: :none
+  :use_auxiliary_dependencies: true
+  :build_root: build_ceedling
+  :test_file_prefix: test_
+
+:defines:
+  :test:
+    - UNIT_TEST_HOST
+
+:paths:
+  :test:
+    - unit
+  :source:
+    - ../peripherals/gpio
+    - ../peripherals/uart
+    - ../bsp
+  :support:
+    - unit/support
+  :include:
+    - unit/support
+    - ../peripherals/gpio
+    - ../peripherals/uart
+    - ../bsp
+
+# Ceedling vendors its own Unity — mirror copy stays for the gcc Makefile.
+:source:
+  :files:
+    - ../peripherals/gpio/dsp_gpio.c
+    - ../peripherals/uart/dsp_uart.c
+    - unit/support/mock_sfr.c
+
+:libraries:
+  :test: []
+
+:cmock:
+  :plugins: []
+
+:gcov:
+  :html_report_type: none

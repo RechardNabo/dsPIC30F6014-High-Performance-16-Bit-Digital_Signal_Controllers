@@ -1,0 +1,43 @@
+---
+:source:
+  :file: unit/test_dsp_gpio.c
+  :dirname: unit
+  :basename: test_dsp_gpio.c
+:successes:
+- :test: test_set_output_clears_tris_bits
+  :line: 10
+  :message: ''
+  :unity_test_time: 0
+- :test: test_set_input_sets_tris_bits
+  :line: 17
+  :message: ''
+  :unity_test_time: 0
+- :test: test_write_masked_preserves_other_pins
+  :line: 24
+  :message: ''
+  :unity_test_time: 0
+- :test: test_write_clears_masked_bits
+  :line: 32
+  :message: ''
+  :unity_test_time: 0
+- :test: test_read_returns_port_not_latch
+  :line: 39
+  :message: ''
+  :unity_test_time: 0
+- :test: test_toggle_flips_masked_only
+  :line: 49
+  :message: ''
+  :unity_test_time: 0
+- :test: test_invalid_port_rejected
+  :line: 56
+  :message: ''
+  :unity_test_time: 0
+:failures: []
+:ignores: []
+:counts:
+  :total: 7
+  :passed: 7
+  :failed: 0
+  :ignored: 0
+:stdout: []
+:time: 0.2057549999881303

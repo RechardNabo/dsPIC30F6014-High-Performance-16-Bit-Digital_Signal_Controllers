@@ -1,0 +1,55 @@
+---
+:source:
+  :file: unit/test_dsp_uart.c
+  :dirname: unit
+  :basename: test_dsp_uart.c
+:successes:
+- :test: test_init_rejects_invalid_channel
+  :line: 24
+  :message: ''
+  :unity_test_time: 0
+- :test: test_init_115200_exact_divisor
+  :line: 31
+  :message: ''
+  :unity_test_time: 0
+- :test: test_init_sets_uanble_after_format
+  :line: 41
+  :message: ''
+  :unity_test_time: 0
+- :test: test_flow_control_sets_uen_bits
+  :line: 50
+  :message: ''
+  :unity_test_time: 0
+- :test: test_high_speed_sets_brgh_and_quarters_divisor
+  :line: 58
+  :message: ''
+  :unity_test_time: 0
+- :test: test_init_rejects_impossible_baud
+  :line: 68
+  :message: ''
+  :unity_test_time: 0
+- :test: test_write_byte_lands_in_txreg
+  :line: 77
+  :message: ''
+  :unity_test_time: 0
+- :test: test_write_refused_when_utxbf
+  :line: 85
+  :message: ''
+  :unity_test_time: 0
+- :test: test_read_byte_pops_rxreg
+  :line: 94
+  :message: ''
+  :unity_test_time: 0
+- :test: test_errors_map_and_clear_oerr
+  :line: 105
+  :message: ''
+  :unity_test_time: 0
+:failures: []
+:ignores: []
+:counts:
+  :total: 10
+  :passed: 10
+  :failed: 0
+  :ignored: 0
+:stdout: []
+:time: 0.20062800000596326
