@@ -16,6 +16,14 @@
   :source:
     - ../peripherals/gpio
     - ../peripherals/uart
+    - ../peripherals/spi
+    - ../peripherals/adc
+    - ../peripherals/timer
+    - ../peripherals/input_capture
+    - ../peripherals/output_compare
+    - ../peripherals/can
+    - ../peripherals/i2c
+    - ../peripherals/dci
     - ../bsp
   :support:
     - unit/support
@@ -23,13 +31,28 @@
     - unit/support
     - ../peripherals/gpio
     - ../peripherals/uart
+    - ../peripherals/spi
+    - ../peripherals/adc
+    - ../peripherals/timer
+    - ../peripherals/input_capture
+    - ../peripherals/output_compare
+    - ../peripherals/can
+    - ../peripherals/i2c
+    - ../peripherals/dci
     - ../bsp
 
-# Ceedling vendors its own Unity — mirror copy stays for the gcc Makefile.
 :source:
   :files:
     - ../peripherals/gpio/dsp_gpio.c
     - ../peripherals/uart/dsp_uart.c
+    - ../peripherals/spi/dsp_spi.c
+    - ../peripherals/adc/dsp_adc.c
+    - ../peripherals/timer/dsp_tim.c
+    - ../peripherals/input_capture/dsp_ic.c
+    - ../peripherals/output_compare/dsp_oc.c
+    - ../peripherals/can/dsp_can.c
+    - ../peripherals/i2c/dsp_i2c.c
+    - ../peripherals/dci/dsp_dci.c
     - unit/support/mock_sfr.c
 
 :libraries:
