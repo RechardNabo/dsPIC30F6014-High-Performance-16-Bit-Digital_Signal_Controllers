@@ -1,26 +1,18 @@
-/* main.c — kit module #22 Dual LED — standalone firmware, dsPIC30F6014.
- * Super-loop over the device layer. Wiring/verification: README.md.
- * Build: XC16. Host-verified logic: drivers/tests/unit/ (106 tests). */
+/* main.c — Strict red/green alternation — never both on.
+ * Standalone flashable firmware for this module. Hardware binding lives
+ * here; ALL application logic lives in dual_led_app.c and is pinned by the
+ * project's 3 host tests (see test_dual_led_app.c, run: cd projects && make). */
 #include <stdint.h>
-#include <stdbool.h>
-#include "../../../drivers/devices/kit/kit.h"
-#include "../../../drivers/devices/pal/devpal.h"
-
-#define LOOP_PAUSE  100000UL   /* crude pacing count — replace with timer compare */
+#include "dual_led_app.h"
+#include "../../drivers/devices/kit/kit.h"
 
 int main(void)
 {
-    dig_out_t red, green;
-    dig_out_config_t rc = { DEVPAL_PIN(DSP_PORTD, 4), DIG_OUT_ACTIVE_HIGH };
-    dig_out_config_t gc = { DEVPAL_PIN(DSP_PORTD, 5), DIG_OUT_ACTIVE_HIGH };
-    dig_out_init(&red, &rc);
-    dig_out_init(&green, &gc);
-    bool phase = false;
-    uint32_t n = 0U;
+    dual_led_app_t app;
+    dual_led_app_init(&app, 14U, 15U);
     for (;;) {
-        phase = !phase;
-        dig_out_set(&red, phase);
-        dig_out_set(&green, !phase);
-        for (n = 0U; n < LOOP_PAUSE; n++) { }
+        dual_led_app_step(&app);
+        /* 10ms tick on target */
     }
+    return 0;
 }

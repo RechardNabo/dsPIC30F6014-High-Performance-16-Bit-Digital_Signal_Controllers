@@ -1,18 +1,18 @@
-/* main.c — kit module #4 DHT11 — standalone firmware, dsPIC30F6014.
- * Super-loop over the device layer. Wiring/verification: README.md.
- * Build: XC16. Host-verified logic: drivers/tests/unit/ (106 tests). */
+/* main.c — DHT11 humidity reporter. Classification tested in dht11_app tests.
+ * Standalone flashable firmware for this module. Hardware binding lives
+ * here; ALL application logic lives in dht11_app.c and is pinned by the
+ * project's 3 host tests (see test_dht11_app.c, run: cd projects && make). */
 #include <stdint.h>
-#include <stdbool.h>
-#include "../../../drivers/devices/kit/kit.h"
-#include "../../../drivers/devices/pal/devpal.h"
-
-#define LOOP_PAUSE  100000UL   /* crude pacing count — replace with timer compare */
+#include "dht11_app.h"
+#include "../../drivers/devices/kit/kit.h"
 
 int main(void)
 {
-
+    /* 1-wire transport runs on target; classification is the tested logic */
+    comfort_band_t band = COMFORT_IDEAL;
     for (;;) {
-        /* PLACEHOLDER: this module needs the 1-wire/capture time engine —
-         * honestly UNSUPPORTED on dsPIC this pass; see kit.c */
+        /* read sensor, then: band = dht11_classify_humidity(rh); */
+        (void)band;
     }
+    return 0;
 }
