@@ -1,8 +1,9 @@
 # target.mk — shared dsPIC30F6014 target build for every module project.
 # Requires Microchip XC16 (free) — install from microchip.com/mplab/compilers
 # Produces build-target/$(PROJECT).hex — flashable with MPLAB IPE.
-XC16    := C:/Program Files/Microchip/xc16/v3.00/bin
+XC16    := C:/Program Files/Microchip/xc16/v2.10/bin
 CC      := "$(XC16)/xc16-gcc.exe"
+BIN2HEX := "$(XC16)/xc16-bin2hex.exe"
 PROC    := 30F6014
 CFLAGS  := -mcpu=$(PROC) -O1 -Wall -fno-common -g \
            -I. -I$(DEPTH)../drivers -I$(DEPTH)/lib
@@ -31,7 +32,7 @@ $(TDIR)/$(PROJECT).elf: main.c $(APP).c $(DEPTH)/target/config_bits.c $(DEVSRC) 
 	      -Wl,-Map=$(TDIR)/$(PROJECT).map
 
 $(TDIR)/$(PROJECT).hex: $(TDIR)/$(PROJECT).elf
-	cp $< $(TDIR)/$(PROJECT).hex
+	$(BIN2HEX) $< -o $@
 
 clean:
 	rm -rf $(TDIR)
